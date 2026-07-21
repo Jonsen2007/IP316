@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domeinnaam Generator — v0.0.6</title>
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<div class="bar">
+  <div class="bar-left">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="bar-path"> domeinnaam-generator / v0.0.6</span>
+  </div>
+  <div class="bar-right">
+    <span class="kbd-hint"><kbd>/</kbd> zoeken</span>
+    <span class="ver">v0.0.6</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <aside class="panel" aria-label="Invoer">
+    <div class="panel-head">
+      <span>Invoer</span>
+      <span class="session-count" id="session-count"></span>
+    </div>
+
+    <label class="field-label" for="bedrijfsnaam">Bedrijfsnaam</label>
+    <div class="input-wrap" id="input-wrap">
+      <input
+        id="bedrijfsnaam"
+        type="text"
+        placeholder="bijv. daylinq"
+        autocomplete="off"
+        spellcheck="false">
+      <button class="input-clear" id="input-clear" type="button" title="wis invoer" aria-label="wis invoer">×</button>
+    </div>
+    <div class="char-count" id="char-count">0 tekens</div>
+
+    <button id="genereer" type="button">Genereer <span aria-hidden="true">→</span></button>
+
+    <div class="preview" id="preview">
+      <span class="preview-text"><span class="ph">wacht op invoer…</span></span>
+      <button class="preview-copy" id="preview-copy" type="button">kopieer</button>
+    </div>
+
+    <div class="console" aria-live="polite">
+      <div class="console-label">Status</div>
+      <div class="console-log" id="log">
+        <div class="log-idle">$ klaar om te zoeken</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="results">
+    <div class="results-grid">
+
+      <section class="col col-hack" aria-label="TLD-hacks">
+        <div class="col-head">
+          <h2 class="col-title"><span class="dot-hack" aria-hidden="true"></span>TLD-hacks <span class="count" id="hack-count">0</span></h2>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-search" id="filterwrap-hack">
+            <input type="text" class="filter-input" id="filter-hack" placeholder="filter op naam of tld…">
+            <button class="filter-clear" id="filterclear-hack" type="button" aria-label="wis filter">×</button>
+          </div>
+          <select class="sort-select" id="sort-hack">
+            <option value="length">kortste eerst</option>
+            <option value="alpha">alfabetisch</option>
+            <option value="tld">per tld</option>
+          </select>
+          <button class="toolbar-btn" id="copyall-hack" type="button">kopieer alles</button>
+        </div>
+        <div class="result-stats" id="hack-stats"></div>
+        <div class="grid" id="hack-results">
+          <div class="empty">Voer een bedrijfsnaam in om TLD-hacks te genereren.</div>
+        </div>
+      </section>
+
+      <section class="col col-alt" aria-label="Alternatieven">
+        <div class="col-head">
+          <h2 class="col-title"><span class="dot-alt" aria-hidden="true"></span>Alternatieven <span class="count" id="alt-count">0</span></h2>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-search" id="filterwrap-alt">
+            <input type="text" class="filter-input" id="filter-alt" placeholder="filter op naam of tld…">
+            <button class="filter-clear" id="filterclear-alt" type="button" aria-label="wis filter">×</button>
+          </div>
+          <select class="sort-select" id="sort-alt">
+            <option value="length">kortste eerst</option>
+            <option value="alpha">alfabetisch</option>
+            <option value="tld">per tld</option>
+          </select>
+          <button class="toolbar-btn" id="copyall-alt" type="button">kopieer alles</button>
+        </div>
+        <div class="result-stats" id="alt-stats"></div>
+        <div class="grid" id="alt-results">
+          <div class="empty">Voer een bedrijfsnaam in om alternatieven te genereren.</div>
+        </div>
+      </section>
+
+      <section class="col col-fav" aria-label="Favorieten">
+        <div class="col-head">
+          <h2 class="col-title"><span class="dot-fav" aria-hidden="true"></span>Favorieten <span class="count" id="fav-count">0</span></h2>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-search" id="filterwrap-fav">
+            <input type="text" class="filter-input" id="filter-fav" placeholder="filter op naam of tld…">
+            <button class="filter-clear" id="filterclear-fav" type="button" aria-label="wis filter">×</button>
+          </div>
+          <select class="sort-select" id="sort-fav">
+            <option value="length">kortste eerst</option>
+            <option value="alpha">alfabetisch</option>
+            <option value="tld">per tld</option>
+          </select>
+          <button class="toolbar-btn" id="copyall-fav" type="button">kopieer alles</button>
+        </div>
+        <div class="result-stats" id="fav-stats"></div>
+        <div class="grid" id="fav-results">
+          <div class="empty">Nog geen favorieten — klik op de ☆ bij een resultaat om het te bewaren.</div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</div>
+
+<footer>
+  Favorieten worden lokaal in je browser bewaard (localStorage), dus alleen zichtbaar op dit apparaat.
+</footer>
+
+<script src="script.js?v=3"></script>
+</body>
+</html>
