@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domeinnaam Generator — v0.0.7</title>
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<div class="bar">
+  <div class="bar-left">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="bar-path"> domeinnaam-generator / v0.0.7</span>
+  </div>
+  <div class="bar-right">
+    <div class="bar-right">
+    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Wissel thema" title="Wissel thema">☀️</button>
+    <span class="kbd-hint"><kbd>/</kbd> zoeken</span>
+    <span class="ver">v0.0.7</span>
+  </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <aside class="panel" aria-label="Invoer">
+    <div class="panel-head">
+      <span>Invoer</span>
+      <span class="session-count" id="session-count"></span>
+    </div>
+
+    <label class="field-label" for="bedrijfsnaam">Bedrijfsnaam</label>
+    <div class="input-wrap" id="input-wrap">
+      <input
+        id="bedrijfsnaam"
+        type="text"
+        placeholder="bijv. daylinq"
+        autocomplete="off"
+        spellcheck="false">
+      <button class="input-clear" id="input-clear" type="button" title="wis invoer" aria-label="wis invoer">×</button>
+    </div>
+    <div class="char-count" id="char-count">0 tekens</div>
+
+    <button id="genereer" type="button">Genereer <span aria-hidden="true">→</span></button>
+
+    <div class="preview" id="preview">
+      <span class="preview-text"><span class="ph">wacht op invoer…</span></span>
+      <button class="preview-copy" id="preview-copy" type="button">kopieer</button>
+    </div>
+
+    <div class="console" aria-live="polite">
+      <div class="console-label">Status</div>
+      <div class="console-log" id="log">
+        <div class="log-idle">$ klaar om te zoeken</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="results">
+    <div class="results-grid">
+
+      <section class="col col-domein" id="col-domein" aria-label="Domeinnamen">
+        
+        <!-- De onzichtbare sleepbalk over de hele rand -->
+        <div class="resizer-edge" id="drag-handle"></div>
+
+        <div class="col-head">
+          <h2 class="col-title">
+            <span class="dot-hack" aria-hidden="true"></span><span class="dot-alt" aria-hidden="true"></span>
+            Domeinnamen <span class="count" id="domein-count">0</span>
+          </h2>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-dot legend-dot-hack"></span>Slim gesplitst</span>
+          <span class="legend-item"><span class="legend-dot legend-dot-alt"></span>Andere naam</span>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-search" id="filterwrap-domein">
+            <input type="text" class="filter-input" id="filter-domein" placeholder="filter op naam of extensie…">
+            <button class="filter-clear" id="filterclear-domein" type="button" aria-label="wis filter">×</button>
+          </div>
+          <select class="sort-select" id="sort-domein">
+            <option value="length">kortste eerst</option>
+            <option value="alpha">alfabetisch</option>
+          </select>
+          <button class="toolbar-btn" id="copyall-domein" type="button">kopieer alles</button>
+        </div>
+        <div class="result-stats" id="domein-stats"></div>
+        <div class="grid" id="domein-results">
+          <div class="empty">Voer een bedrijfsnaam in om domeinnamen te genereren.</div>
+        </div>
+      </section>
+
+      <section class="col col-fav" aria-label="Favorieten">
+        <div class="col-head">
+          <h2 class="col-title"><span class="dot-fav" aria-hidden="true"></span>Favorieten <span class="count" id="fav-count">0</span></h2>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-search" id="filterwrap-fav">
+            <input type="text" class="filter-input" id="filter-fav" placeholder="filter op naam of extensie…">
+            <button class="filter-clear" id="filterclear-fav" type="button" aria-label="wis filter">×</button>
+          </div>
+          <select class="sort-select" id="sort-fav">
+            <option value="length">kortste eerst</option>
+            <option value="alpha">alfabetisch</option>
+          </select>
+          <button class="toolbar-btn" id="copyall-fav" type="button">kopieer alles</button>
+        </div>
+        <div class="result-stats" id="fav-stats"></div>
+        <div class="grid" id="fav-results">
+          <div class="empty">Nog geen favorieten — klik op de ☆ bij een resultaat om het te bewaren.</div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</div>
+
+<footer>
+</footer>
+
+<script src="script.js?v=7"></script>
+</body>
+</html>
